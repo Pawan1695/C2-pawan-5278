@@ -1,0 +1,35 @@
+{
+  "name": "guarded-knowledge-assistant",
+  "version": "1.0.0",
+  "description": "Orbit Labs internal knowledge assistant: team-scoped retrieval, cited answers, an HTTP API and an MCP server.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "create-key": "tsx scripts/createApiKey.ts",
+    "audit": "tsx scripts/audit.ts",
+    "ask": "tsx scripts/ask.ts",
+    "start:api": "tsx src/api/main.ts",
+    "start:mcp": "tsx src/mcp/main.ts",
+    "start:mcp:http": "tsx src/mcp/main.ts --transport http",
+    "eval:retrieval": "tsx eval/retrievalEval.ts",
+    "eval:answers": "tsx eval/answerEval.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "better-sqlite3": "12.4.1",
+    "fastify": "5.12.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "20.19.43",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

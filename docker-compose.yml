@@ -1,0 +1,29 @@
+x-gka-common: &gka-common
+  build: .
+  restart: unless-stopped
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - gka-db:/app/data/db
+
+services:
+  api:
+    <<: *gka-common
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  mcp:
+    <<: *gka-common
+    command: ["node", "dist/src/mcp/main.js", "--transport", "http"]
+    ports:
+      - "127.0.0.1:8001:8001"
+    # An unauthenticated GET /mcp answers 401, which proves the endpoint is up.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8001/mcp').then((r) => process.exit(r.status === 401 ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  gka-db:
